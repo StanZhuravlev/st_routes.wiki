@@ -29,7 +29,7 @@ expect(parser.type).to eq(:not_found)
 category.in_path = false
 category.save
 
-# Тест 1 - /kontent НЕ в пути
+# Тест 2 - /kontent исключен из пути
 parser = StRoutes::URL::Parser.new("/kontent/o-magazine")
 expect(parser.type).to eq(:not_found)
 parser = StRoutes::URL::Parser.new("/o-magazine")
