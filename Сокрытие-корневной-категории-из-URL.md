@@ -9,5 +9,31 @@
 Чтобы получить подобные короткие ссылки, достаточно установить поле **in_path** в значение false. Пример:
 
 ```ruby
-i = i + 1 # com
+      # Создаем категорию для статических страниц
+      category = build(:st_routes_category, title: "Контент", controller: "content", in_path: true)
+      expect(category).to be_valid
+      expect(category.slug).to eq "kontent"
+      category.save
+
+      # Создаем страницу. После создания она автоматически будет привязана к корневой категории
+      page = build(:st_routes_page, title: "О магазине", controller: :content)
+      expect(page).to be_valid
+      expect(page.slug).to eq "o-magazine"
+      page.save
+
+      # Тест 1 - /kontent в пути
+      parser = StRoutes::URL::Parser.new("/kontent/o-magazine")
+      expect(parser.type).to eq(:page)
+      parser = StRoutes::URL::Parser.new("/o-magazine")
+      expect(parser.type).to eq(:not_found)
+
+      # Скрываем категорию из URL
+      category.in_path = false
+      category.save
+
+      # Тест 1 - /kontent НЕ в пути
+      parser = StRoutes::URL::Parser.new("/kontent/o-magazine")
+      expect(parser.type).to eq(:not_found)
+      parser = StRoutes::URL::Parser.new("/o-magazine")
+      expect(parser.type).to eq(:page)
 ```
