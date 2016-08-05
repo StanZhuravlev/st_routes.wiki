@@ -4,9 +4,9 @@
     http://site.com/articles/statya-o-lyagushkah
     http://site.com/content/o-nas
 
-В последнем примере, чтобы указать системе CMS на необходимость обработки статической страницы, используется часть **/content**. Однако для SEO предпочтительным является написание **http://site.com/o-nas**.
+В последнем примере, чтобы указать системе CMS на необходимость обработки статической страницы, используется часть `/content`. Однако для SEO предпочтительным является написание `http://site.com/o-nas`.
 
-Чтобы получить подобные короткие ссылки, достаточно установить поле **in_path** в значение false. Пример:
+Чтобы получить подобные короткие ссылки, достаточно установить поле `in_path` в значение `false`. Пример:
 
 ```ruby
 # Создаем категорию для статических страниц
@@ -19,7 +19,7 @@ page = build(:st_routes_page, title: "О магазине", controller: :content
 expect(page.slug).to eq "o-magazine"
 page.save
 
-# Тест 1 - /kontent в пути
+# Пример 1 - /kontent в пути
 parser = StRoutes::URL::Parser.new("/kontent/o-magazine")
 expect(parser.type).to eq(:page)
 parser = StRoutes::URL::Parser.new("/o-magazine")
@@ -29,7 +29,7 @@ expect(parser.type).to eq(:not_found)
 category.in_path = false
 category.save
 
-# Тест 2 - /kontent исключен из пути
+# Пример 2 - /kontent исключен из пути
 parser = StRoutes::URL::Parser.new("/kontent/o-magazine")
 expect(parser.type).to eq(:not_found)
 parser = StRoutes::URL::Parser.new("/o-magazine")
